@@ -109,6 +109,9 @@ class EnvironmentEvaluator(EvaluatorBase[Message]):
                     requestor=action.requestor,
                     **action.arguments,
                 )
+                # Keep the gold path symmetric with replay (set_state and
+                # get_response both sync after each tool call).
+                gold_environment.sync_tools()
             except Exception as e:
                 logger.warning(
                     f"Error in golden actions {action.name}({action.arguments}): {e}"
@@ -266,6 +269,9 @@ class FullDuplexEnvironmentEvaluator(EvaluatorBase[Tick]):
                     requestor=action.requestor,
                     **action.arguments,
                 )
+                # Keep the gold path symmetric with replay (set_state and
+                # get_response both sync after each tool call).
+                gold_environment.sync_tools()
             except Exception as e:
                 logger.warning(
                     f"Error in golden actions {action.name}({action.arguments}): {e}"
